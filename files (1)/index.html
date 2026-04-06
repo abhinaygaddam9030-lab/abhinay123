@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Thrift Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Campus <span>Thrift</span></div>
+  <div class="nav-badge">🎓 VIT Marketplace</div>
+  <div class="nav-right">
+    <a href="portfolio.html" class="nav-portfolio-link" target="_blank">
+      <span class="nav-portfolio-dot"></span>
+      G.Abhinay · Portfolio
+    </a>
+    <div class="nav-avatar">GA</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <h1>Buy &amp; Sell<br><em>on Campus</em></h1>
+  <p>The student marketplace for VIT — list your items, find great deals.</p>
+
+  <a href="portfolio.html" class="hero-portfolio-link" target="_blank">
+    <span class="hero-portfolio-avatar">GA</span>
+    <span class="hero-portfolio-text">
+      <span class="hero-portfolio-name">G. Abhinay</span>
+      <span class="hero-portfolio-sub">View Developer Portfolio ↗</span>
+    </span>
+  </a>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" id="listedCount">0</div>
+      <div class="stat-label">Listed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">VIT</div>
+      <div class="stat-label">Campus</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-label">To use</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- SELL PANEL -->
+  <aside class="sell-panel">
+    <div class="panel-card">
+      <div class="panel-title">Sell an Item</div>
+      <div class="panel-sub">Fill in the details and list your product instantly.</div>
+
+      <div class="field-group">
+        <label class="field-label">Product Name</label>
+        <input class="field-input" id="name_24BCE0612" placeholder="e.g. Engineering Textbook">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Price (₹)</label>
+        <div class="price-wrapper">
+          <span class="price-symbol">₹</span>
+          <input class="field-input" id="price_24BCE0612" placeholder="0" type="number" min="0">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Contact Number</label>
+        <input class="field-input" id="contact_24BCE0612" placeholder="10-digit mobile number">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Product Image</label>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="image_24BCE0612" accept="image/*" onchange="previewImage(this)">
+          <div class="upload-icon" id="uploadIcon">📷</div>
+          <div class="upload-text" id="uploadText"><strong>Click to upload</strong> or drag &amp; drop<br>PNG, JPG, WEBP</div>
+          <img class="upload-preview" id="imagePreview" alt="preview">
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="addProduct_GAbhinay_24BCE0612()">
+        + List Product
+      </button>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <section class="products-section">
+    <div class="section-header">
+      <div class="section-title">Listings</div>
+      <div class="count-badge" id="countBadge">0 items</div>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">🛍️</div>
+      <h3>No listings yet</h3>
+      <p>Be the first to list something on campus!</p>
+    </div>
+
+    <div id="productList_24BCE0612"></div>
+  </section>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

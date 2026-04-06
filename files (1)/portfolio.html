@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G.Abhinay — Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0a0a0f;
+      color: #e8e8f0;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .port-hero {
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .port-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(124,106,247,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(247,92,124,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #7a7a9a;
+      font-size: 0.82rem;
+      margin-bottom: 36px;
+      position: relative; z-index: 1;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #7c6af7; }
+
+    .port-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c6af7, #f75c7c);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800; color: white;
+      margin: 0 auto 22px;
+      position: relative; z-index: 1;
+      box-shadow: 0 0 0 4px rgba(124,106,247,0.2), 0 0 0 8px rgba(124,106,247,0.09);
+    }
+    .port-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800; letter-spacing: -2px;
+      position: relative; z-index: 1;
+      margin-bottom: 8px;
+    }
+    .port-role    { color: #7a7a9a; font-size: 1rem; position: relative; z-index: 1; margin-bottom: 6px; }
+    .port-tagline { font-size: 0.85rem; color: #7c6af7; font-weight: 500; position: relative; z-index: 1; }
+
+    /* GRID */
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      padding: 0 40px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .port-card {
+      background: #16161f;
+      border: 1px solid #2a2a3a;
+      border-radius: 20px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      animation: cardIn 0.5s ease both;
+    }
+    .port-card:nth-child(1) { animation-delay: 0.05s; }
+    .port-card:nth-child(2) { animation-delay: 0.10s; }
+    .port-card:nth-child(3) { animation-delay: 0.15s; }
+    .port-card:nth-child(4) { animation-delay: 0.20s; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .port-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; opacity: 0; transition: opacity 0.3s;
+    }
+    .port-card:nth-child(1)::before { background: linear-gradient(90deg, #7c6af7, #f75c7c); }
+    .port-card:nth-child(2)::before { background: linear-gradient(90deg, #f75c7c, #6af7c8); }
+    .port-card:nth-child(3)::before { background: linear-gradient(90deg, #6af7c8, #7c6af7); }
+    .port-card:nth-child(4)::before { background: linear-gradient(90deg, #7c6af7, #6af7c8); }
+    .port-card:hover::before { opacity: 1; }
+    .port-card:hover { transform: translateY(-5px); border-color: rgba(124,106,247,0.3); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+
+    .p-icon  { font-size: 1.8rem; margin-bottom: 14px; }
+    .p-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .p-text  { font-size: 0.85rem; color: #7a7a9a; line-height: 1.7; }
+
+    .skill-tag {
+      display: inline-block;
+      background: rgba(124,106,247,0.12);
+      border: 1px solid rgba(124,106,247,0.25);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.73rem; color: #7c6af7;
+      margin: 3px 2px 0 0; font-weight: 500;
+    }
+
+    .proj-chip {
+      display: flex; align-items: center; gap: 10px;
+      background: #111118;
+      border: 1px solid #2a2a3a;
+      border-radius: 10px;
+      padding: 10px 14px; margin-top: 12px;
+      font-size: 0.83rem;
+    }
+    .proj-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%; background: #6af7c8;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .proj-name { font-weight: 500; font-size: 0.85rem; color: #e8e8f0; }
+    .proj-tech { font-size: 0.75rem; color: #7a7a9a; margin-top: 2px; }
+
+    .contact-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; color: #7a7a9a;
+      margin-top: 12px; text-decoration: none;
+      transition: color 0.2s;
+    }
+    a.contact-row:hover { color: #7c6af7; }
+    .contact-ico {
+      width: 32px; height: 32px;
+      background: #111118;
+      border: 1px solid #2a2a3a;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .port-hero { padding: 60px 20px 40px; }
+      .port-grid { padding: 0 20px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="port-hero">
+    <a href="index.html" class="back-link">← Back to Store</a>
+    <div class="port-avatar">GA</div>
+    <div class="port-name">G. Abhinay</div>
+    <div class="port-role">B.Tech CSE · 2nd Year · VIT Vellore</div>
+    <div class="port-tagline">Building things with code ✦ 24BCE0612</div>
+  </div>
+
+  <div class="port-grid">
+
+    <div class="port-card">
+      <div class="p-icon">👋</div>
+      <div class="p-title">About Me</div>
+      <p class="p-text">I'm a 2nd year B.Tech student passionate about programming and web development. I enjoy building practical tools that solve real problems for students on campus.</p>
+    </div>
+
+    <div class="port-card">
+      <div class="p-icon">⚡</div>
+      <div class="p-title">Skills</div>
+      <div>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React.js</span>
+      </div>
+    </div>
+
+    <div class="port-card">
+      <div class="p-icon">🚀</div>
+      <div class="p-title">Projects</div>
+      <div class="proj-chip">
+        <div class="proj-dot"></div>
+        <div>
+          <div class="proj-name">Campus Thrift Store</div>
+          <div class="proj-tech">HTML · CSS · JavaScript</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="port-card">
+      <div class="p-icon">📬</div>
+      <div class="p-title">Contact</div>
+      <a href="tel:9030256091" class="contact-row">
+        <div class="contact-ico">📞</div>
+        9030256091
+      </a>
+      <a href="/cdn-cgi/l/email-protection#7312111b1a1d120a14121717121e4a43404333141e121a1f5d101c1e" class="contact-row">
+        <div class="contact-ico">✉️</div>
+        <span class="__cf_email__" 
